@@ -40,3 +40,15 @@ Thumbs.db
 /assets/
 /data/
 /META-INF/
+
+
+# extra
+/bin/
+/.eclipse/
+/.settings/
+/.github/
+/run/
+/bin/
+/.classpath
+/.project
+/Create_OuterWorlds.sublime-project

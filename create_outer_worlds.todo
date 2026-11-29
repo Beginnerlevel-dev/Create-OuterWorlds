@@ -1,0 +1,36 @@
+Create: OuterWorlds — NeoForge 1.21.1 Roadmap:
+
+  IN PROGRESS:
+    ☐ Create #create_outer_worlds:warp_shielded block tag @in-progress @high
+    □ add Zinc-Infused Wood to warp_shielded tag @in-progress @high
+    ☐ Build Shatter Test Block (KineticBlock + KineticBlockEntity) @in-progress @high
+
+  DEBUGGING:
+
+  PHASE 1 — KINETIC SHATTER TEST:
+
+    ☐ Implement 40-tick (2s) RPM/SU charge and selective block shatter @phase1
+    ☐ Test shatter mechanic in-game @phase1
+
+  PHASE 2 — OUTER WORLDS DIMENSION & FORGIVING VOID:
+    ☐ Create outer_worlds dimension type and floating-island Nether noise settings JSONs @phase2
+    ☐ Create Crystal Linker tool item and GlobalPos player attachment @phase2
+    ☐ Implement Forgiving Void rescue back to linked crystal in Outer Worlds @phase2
+
+  PHASE 3 — IMPURE CRYSTAL & TWO-WAY WARPING:
+    ☐ Create Celestial Drive block and 2-use Impure Celestial Crystal (Overworld <-> Outer Worlds + 2nd-jump shatter) @phase3
+    ☐ Hook up Create: Aeronautics sublevel teleportation API @phase3
+
+  PHASE 4 — PURE CRYSTAL & CREATE RECIPES:
+    ☐ Create Pure Celestial Crystal with arbitrary saved GlobalPos coordinates @phase4
+    ☐ Register Unrefined Celestial Slurry fluid and Brass Crystal Mold item @phase4
+    ☐ Add Heated Mixing recipe (Brass + Quartz -> Brass Mold) @phase4
+    ☐ Add Superheated Mixing recipe (Quartz + Lapis + Sand -> Impure Celestial Slurry) @phase4
+    ☐ Add Spouting recipe (Brass Mold + Impure Celestial Slurry -> Incomplete Impure Crystal) @phase4
+    ☐ Add Bulk Washing recipe (Incomplete Impure Crystal -> Impure Celestial Crystal) @phase4
+    ☐ Add Outer Worlds ores and Pure Crystal refining recipe @phase4
+    ☐ Add JEI integration @phase4
+
+  Archive:
+ ✓ Add Zinc-Infused Wood block @DEBUGGING @high @done (26-11-30 09:29) @project(Create: OuterWorlds — NeoForge 1.21.1 Roadmap / DEBUGGING)
+ ✓ Set up NeoForge 1.21.1 mod workspace with Create dependency @in-progress @high @done (26-11-30 08:07) @project(Create: OuterWorlds — NeoForge 1.21.1 Roadmap / IN PROGRESS)

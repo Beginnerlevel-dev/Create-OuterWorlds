@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cube_all",
+	"textures": {
+		"all": "outerworlds:block/zinc_infused_wood"
+	}
+}
