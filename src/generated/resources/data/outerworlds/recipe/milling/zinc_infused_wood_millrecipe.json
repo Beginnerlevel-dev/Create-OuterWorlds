@@ -1,0 +1,17 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "outerworlds:zinc_infused_wood"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "create:zinc_ingot"
+    },
+    {
+      "id": "minecraft:spruce_planks"
+    }
+  ]
+}

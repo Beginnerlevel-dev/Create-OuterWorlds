@@ -1,5 +1,7 @@
 package com.bld.outerworlds;
 
+import java.util.concurrent.CompletableFuture;
+
 import org.slf4j.Logger;
 
 import com.bld.outerworlds.block.ModBlocks;
@@ -7,6 +9,9 @@ import com.bld.outerworlds.item.ModCreativeModeTabs;
 import com.bld.outerworlds.item.ModItems;
 //import com.mojang.logging.LogUtils;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -17,8 +22,11 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import com.bld.outerworlds.datagen.OtherWorldsMixingRecipeGen;
+import com.bld.outerworlds.datagen.OtherWorldsMillingRecipeGen;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(OuterWorlds.MOD_ID)
@@ -31,6 +39,7 @@ public class OuterWorlds {
     public OuterWorlds(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::onGatherData);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
@@ -69,5 +78,14 @@ public class OuterWorlds {
         public static void onClientSetup(FMLClientSetupEvent event) {
 
         }
+    }
+
+    private void onGatherData(GatherDataEvent event) {
+        DataGenerator generator = event.getGenerator();
+        PackOutput output = generator.getPackOutput();
+        CompletableFuture<HolderLookup.Provider> registries = event.getLookupProvider();
+
+        generator.addProvider(event.includeServer(), new OtherWorldsMixingRecipeGen(output, registries));
+        generator.addProvider(event.includeServer(), new OtherWorldsMillingRecipeGen(output, registries));
     }
 }
