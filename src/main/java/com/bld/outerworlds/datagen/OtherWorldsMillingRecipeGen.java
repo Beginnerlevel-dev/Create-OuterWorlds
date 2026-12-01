@@ -3,7 +3,7 @@ package com.bld.outerworlds.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import com.bld.outerworlds.OuterWorlds;
-import com.bld.outerworlds.block.ModBlocks;
+import com.bld.outerworlds.ModBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.api.data.recipe.MillingRecipeGen;
 import net.minecraft.core.HolderLookup.Provider;

@@ -4,9 +4,8 @@ import java.util.concurrent.CompletableFuture;
 
 import org.slf4j.Logger;
 
-import com.bld.outerworlds.block.ModBlocks;
-import com.bld.outerworlds.item.ModCreativeModeTabs;
-import com.bld.outerworlds.item.ModItems;
+import net.createmod.catnip.lang.FontHelper;
+
 //import com.mojang.logging.LogUtils;
 
 import net.minecraft.core.HolderLookup;
@@ -26,17 +25,27 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import com.bld.outerworlds.datagen.OtherWorldsMixingRecipeGen;
+import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.simibubi.create.foundation.item.ItemDescription;
+import com.simibubi.create.foundation.item.KineticStats;
+import com.simibubi.create.foundation.item.TooltipModifier;
 import com.bld.outerworlds.datagen.OtherWorldsMillingRecipeGen;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
+@SuppressWarnings("unused")
 @Mod(OuterWorlds.MOD_ID)
 public class OuterWorlds {
     public static final String MOD_ID = "outerworlds";
     //private static final Logger LOGGER = LogUtils.getLogger();
-
+    public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MOD_ID)
+            .setTooltipModifierFactory(item ->
+                    new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
+                            .andThen(TooltipModifier.mapNull(KineticStats.create(item)))
+            );
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public OuterWorlds(IEventBus modEventBus, ModContainer modContainer) {
+        REGISTRATE.registerEventListeners(modEventBus);
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::onGatherData);
@@ -46,10 +55,12 @@ public class OuterWorlds {
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
 
-        ModCreativeModeTabs.register(modEventBus);
+        ModCreativeModeTabs.register();
+        REGISTRATE.setCreativeTab(ModCreativeModeTabs.MAIN_OUTERWORLDS_TAB);
 
-        ModItems.register(modEventBus);
-        ModBlocks.register(modEventBus);
+        ModItems.register();
+        ModBlocks.register();
+        ModBlockEntityTypes.register();
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
